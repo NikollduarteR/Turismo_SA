@@ -1,0 +1,120 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:pt="http://java.sun.com/jsf/composite">
+
+    <ui:define name="contenido">
+
+        <div class="row justify-content-center">
+
+            <div class="col-11">
+
+                <h4>Listado de Detalle de la Compra</h4>
+                <br/>
+
+
+                <div class="card">
+
+                    <br/>
+                    <br/>
+                    <h:form>
+
+                        <div class="table-responsive">
+
+                            <h:dataTable value="#{VentaBean.ventasDelCarrito}" var="ventass" styleClass="table table-striped" >
+
+
+                                <h:column>
+                                    <f:facet name="header">ID Plan</f:facet>
+                                    <h:outputText value="#{ventass.planTuristico.id_Planturistico}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Titulo</f:facet>
+                                    <h:outputText value="#{ventass.planTuristico.titulo}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Descripcion</f:facet>
+                                    <h:outputText value="#{ventass.planTuristico.descripcion}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Alimentacion Plan</f:facet>
+                                    <h:outputText value="#{ventass.planTuristico.alimentacion}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Fecha inicio del Viaje</f:facet>
+
+                                    <h:form>
+                                        <div class="row justify-content-center">
+
+                                            <div class="col">
+                                            <h:inputText type="date" class="form-control" id="fechInicioo" required="true"
+                                                         value="#{ventass.detalleCompra.fecha_inicioViaje}">
+
+                                                <f:convertDateTime pattern="yyyy-MM-dd">
+                                                </f:convertDateTime>
+                                            </h:inputText>
+                                            </div>
+                                            <div class="col">
+
+                                                <h:selectOneMenu styleClass="form-control" id="temporada" required="true"
+                                                                 value="#{VentaBean.detalleCompra.valor_plan}">
+                                                    <f:selectItem itemLabel="tarifa"/>
+                                                    <f:selectItems value="#{ventass.listaDelaTarifas}" var="tarifitaa" itemLabel="#{tarifitaa.id_temporada}" itemValue="#{tarifitaa.costo}" />
+                                                </h:selectOneMenu>
+
+                                            </div>
+
+                                            <div class="col">
+                                                <div class="form-floating mb-3">
+
+                                                    <script src="./src/bootstrap-input-spinner.js"></script>
+                                                    <script>
+                                                        $("input[type='number']").inputSpinner()
+                                                    </script>
+                                                    <h:inputText styleClass="form-control" type="number" value="#{VentaBean.detalleCompra.cant_personas}" min="0" max="1000" required="true"
+                                                                 id="cant_dias"
+                                                                 pt:placeholder=" " />
+                                                    <h:outputLabel for="cant_dias" class="form-label">Personas</h:outputLabel>
+                                                </div>
+                                            </div>
+
+                                            <div class="col">
+                                            <h:selectOneMenu class="form-select form-select-lg" id="Alimentacion" value="#{VentaBean.alimentacion}" required="true"
+                                                             title="seleccione un estado del plan">
+                                                <f:selectItem itemValue="si" itemLabel="Si"/>
+                                                <f:selectItem itemValue="no" itemLabel="No"/>
+                                            </h:selectOneMenu>
+                                            </div>
+
+
+                                            <h:column>
+
+                                             <h:commandButton value="Compras" action="#{VentaBean.SeRealizoLaCompra(ventass)}" class="btn btn-primary" style="width: 100px;">
+                                            </h:commandButton>
+
+                                            </h:column>
+
+
+                                    </div>
+                                    </h:form>
+
+
+                                </h:column>
+
+                            </h:dataTable>
+                        </div>
+                    </h:form>
+            </div>
+            </div>
+
+        </div>
+
+
+    </ui:define>
+</ui:composition>

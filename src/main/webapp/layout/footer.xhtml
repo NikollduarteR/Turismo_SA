@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<head>
+    <title>Turismo S.A. - Inicio</title>
+    <!-- Bootstrap CSS -->
+    <style>
+        /* Estilos personalizados */
+        #footer {
+            background-color: #343a40;
+            color: #dcdcdc;
+            padding: 40px;
+            font-size: 0.8rem; /* Tamaño de fuente más pequeño */
+        }
+        .footer-column {
+            margin-bottom: 20px;
+        }
+        .social-icon {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-right: 10px;
+        }
+        .social-icon:hover {
+            color: #4CAF50; /* Verde para interacción */
+        }
+        .footer-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .footer-link {
+            color: #dcdcdc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        .newsletter-form input,
+        .newsletter-form button {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<!-- ... el resto de tu página ... -->
+
+<footer id="footer" class="container-fluid">
+    <div class="row">
+        <!-- Columna de información de contacto -->
+        <div class="col-md-3 footer-column">
+            <h5 class="footer-title">Contacto</h5>
+            <p>Dirección: 123 Avenida Siempre Viva</p>
+            <p>Teléfono: (555) 123-4567</p>
+            <p>Email: contacto@turismosa.com</p>
+        </div>
+
+        <!-- Columna de enlaces útiles -->
+        <div class="col-md-3 footer-column">
+            <h5 class="footer-title">Enlaces Útiles</h5>
+            <h:outputLink value="#" styleClass="footer-link">Sobre Nosotros</h:outputLink>
+            <h:outputLink value="#" styleClass="footer-link">Servicios</h:outputLink>
+            <h:outputLink value="#" styleClass="footer-link">FAQ</h:outputLink>
+            <h:outputLink value="#" styleClass="footer-link">Política de Privacidad</h:outputLink>
+            <h:outputLink value="#" styleClass="footer-link">Términos y Condiciones</h:outputLink>
+        </div>
+
+        <!-- Columna de redes sociales -->
+        <div class="col-md-3 footer-column">
+            <h5 class="footer-title">Síguenos</h5>
+            <h:outputLink value="https://www.facebook.com/turismo.sa" target="_blank" styleClass="social-icon bi bi-facebook"></h:outputLink>
+            <h:outputLink value="https://www.twitter.com/turismo.sa" target="_blank" styleClass="social-icon bi bi-twitter"></h:outputLink>
+            <h:outputLink value="https://www.instagram.com/turismo.sa" target="_blank" styleClass="social-icon bi bi-instagram"></h:outputLink>
+            <!-- Más iconos de redes sociales -->
+        </div>
+
+        <!-- Columna para suscripción a newsletter -->
+        <div class="col-md-3 footer-column">
+            <h5 class="footer-title">Boletín Informativo</h5>
+            <form class="newsletter-form">
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Tu email" />
+                </div>
+                <button type="submit" class="btn btn-primary">Suscribirse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Derechos de autor y créditos -->
+    <div class="row">
+        <div class="col-12 text-center mt-3">
+            <p>&copy; 2023 Turismo S.A. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ... -->
+</body>
+</html>

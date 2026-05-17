@@ -1,0 +1,70 @@
+<!-- Menú lateral -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:h="http://java.sun.com/jsf/html">
+
+    <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar" style="background: #279574;">
+        <div class="position-sticky">
+<!--
+            <div class="list-group list-group-flush mx-3 mt-4" >
+-->
+
+                <h:form>
+                    <h:commandLink action="/turismo/template" class="list-group-item list-group-item-action py-2 ripple" >
+                        <i class="bi bi-file-person-fill me-3" style="color: white">
+                        </i><span>Home</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/vendedor/listaVendedor" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('administrador')}" >
+                        <i class="bi bi-file-person-fill me-3" style="color: white">
+                        </i><span>Vendedores</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/planesTuristicos/InterfaPlanTuristico2" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('administrador')}">
+                        <i class="bi bi-airplane-fill me-3" style="color: white">
+                        </i><span>Planes turisticos</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/Tarifa/InterfaceTarifa" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('administrador')}">
+                        <i class="bi bi-cash-coin me-3" style="color: white">
+                        </i><span>Tarifas</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/cliente/InterfaceCliente" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('vendedor')}">
+                        <i class="far fa-circle-user me-3" style="color: white">
+                        </i><span>Clientes</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/Compra/TablaDeLasCompras" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('vendedor')}">
+                        <i class="fas fa-users fa-fw me-3" style="color: white">
+                        </i><span>Detalle Compra</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/PuntoDeVisita/InterfacePuntoDeVisita" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('administrador')}">
+                        <i class="fas fa-water-ladder me-3" style="color: white">
+                        </i><span>Puntos de Visita</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/Venta/InterfaceVenta" class="list-group-item list-group-item-action py-2 ripple" rendered="#{loginBean.vendedor.rol.equals('vendedor')}">
+                        <i class="bi bi-cart fa-fw me-3" style="color: white">
+                        </i><span>Compra</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="/Reportes/ReportesInterface" class="list-group-item list-group-item-action py-2 ripple">
+                        <i class="bi bi-clipboard2-data  me-3" style="color: white">
+                        </i><span>Reportes</span>
+                    </h:commandLink>
+
+                    <h:commandLink action="#{loginBean.logout()}" class="list-group-item list-group-item-action py-2 ripple">
+                        <i class="bi bi-box-arrow-left me-3" style="color: white">
+                        </i><span>Salir</span>
+                    </h:commandLink>
+
+
+                </h:form>
+
+            </div>
+        <!--</div>-->
+    </nav>
+
+</ui:composition>
+

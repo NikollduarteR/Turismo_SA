@@ -1,0 +1,109 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="contenido">
+
+
+        <div class="container-fluid">
+
+
+<!--
+            <div class="float-end">
+-->          <div>
+
+          <!--  <h:commandButton class="btn btn-primary" action="#{VentaBean.IrAComprar()}" value="Compras">
+                    Notifications <span class="badge text-bg-secondary">4</span>
+                </h:commandButton>-->
+<!--
+                <h:form>
+                    <h:commandButton action="#{VentaBean.IrAComprar()}" class="btn btn-primary" style="width: 100px;">
+                        <i class="bi bi-cart4  me-3"></i>
+                    </h:commandButton>
+                </h:form>-->
+            <h:form>
+
+            <h:commandLink action="#{VentaBean.IrAComprar()}" class="btn" style="background:midnightblue; width:100px; height: 90px;">
+                <i class="bi bi-cart4" style="color: white; font-size: 40px;" />
+            </h:commandLink>
+            </h:form>
+
+        </div>
+
+            <div class="row overflow-auto d-flex flex-wrap">
+
+                <ui:repeat value="#{VentaBean.ventaList}" var="atributos">
+
+                    <div class="col-4">
+                    <div class="container-fluid">
+
+                    <div class="card m-3" style="width: 25rem;">
+
+                            <img src="#{atributos.planTuristico.urlImagen}" width="350" height="300"
+                                 class="card-img-top" alt="..."/>
+                            <div class="card-body">
+                                <h3>
+                                <h:outputText  value="#{atributos.planTuristico.titulo}"></h:outputText>
+                                </h3>
+                                <br/>
+                                <h5>
+                                <h:outputText class="card-text" value="Descripcion:"></h:outputText>
+                                </h5>
+                                <h:outputText class="card-text" value="#{atributos.planTuristico.descripcion}"></h:outputText>
+                                <br/>
+
+                                <h:outputText value="Cantidad de Dias "></h:outputText>
+                                <h:outputText value="#{atributos.planTuristico.cantidadDias}"></h:outputText>
+                                <br/>
+                                <br/>
+                                <h5>
+                                <h:outputText value="Actividades Asociadas: "></h:outputText>
+                                 </h5>
+                                <ui:repeat value="#{atributos.listaDePuntosDeVisitasAsociado}" var="Puntos">
+                                    <h:outputText  value="#{Puntos.nombre_actividad}"></h:outputText>
+                                    <br/>
+                                    <h:outputText  value="#{Puntos.descripcion}"></h:outputText>
+                                    <br/>
+                                </ui:repeat>
+
+                                <div class="row justify-content-center">
+
+                                    <div class="col">
+                                        <h5>
+                                            <h:outputText class="card-text" value="Tarifas:"></h:outputText>
+                                        </h5>
+                                        <ui:repeat value="#{atributos.listaDelaTarifas}" var="tarifas">
+                                            <h:outputText  value="#{tarifas.id_temporada}"></h:outputText>
+                                            <h:outputText  value="  "></h:outputText>
+                                            <h:outputText  value="#{tarifas.costo}"></h:outputText>
+                                            <br/>
+                                        </ui:repeat>
+
+                                    </div>
+                                    <br/>
+                                    <h:form>
+                                    <div class="col">
+                                        <h:commandButton class="btn btn-primary col-12" value="Comprar" action="#{VentaBean.AgregarPlanALCarrito(atributos)}"
+                                        ></h:commandButton>
+                                    </div>
+                                    </h:form>
+
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <br/>
+                    <br/>
+                    <br/>
+
+                </ui:repeat>
+
+            </div>
+        </div>
+
+
+    </ui:define>
+</ui:composition>

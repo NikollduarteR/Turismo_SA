@@ -1,0 +1,188 @@
+<ui:composition template="../turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+
+    <ui:define name="contenido">
+
+        <br/>
+        <br/>
+
+
+        <div class="container-fluid">
+
+        <h1 class="text-center"><strong>Registro de usuario</strong></h1>
+        <br/>
+
+
+        <h:form>
+
+            <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <div class="col-6">
+                    <h:outputLabel for="cedula" class="form-label">Cedula</h:outputLabel>
+
+                    <h:inputText type="text" class="form-control" id="cedula" required="true" disabled="#{vendedorBean.DisableCampo()}"
+                                 value="#{vendedorBean.vendedor.cedula}" maxlength="10" >
+                        <f:validator validatorId="cedulaValidador" disabled="#{not empty vendedorBean.vendedor.cedula}"/> <!--  llama al bean edadvalidator -->
+
+                    </h:inputText>
+
+                    <h:message for="cedula" styleClass="danger text-danger"/>
+                    <br/>
+
+                </div>
+
+            </div>
+
+            <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+
+                <div class="col-3">
+                    <h:outputLabel for="nombre" class="form-label">Name</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="nombre" required="true"
+                                 value="#{vendedorBean.vendedor.nombre}"/>
+
+                </div>
+
+                <div class="col-3">
+
+                    <h:outputLabel for="username" class="form-label">Username</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="username" required="true"
+                                 value="#{vendedorBean.vendedor.username}"/>
+
+                </div>
+                <br/>
+                <br/>
+            </div>
+
+            <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <div class="col-6">
+
+                    <h:outputLabel for="password" class="form-label">Password</h:outputLabel>
+                    <h:inputText type="password" class="form-control" id="password" required="true" disabled="#{vendedorBean.DisableCampo()}"
+                                 value="#{vendedorBean.vendedor.password}"/>
+
+                    <br/>
+                    <h:outputLabel for="email" class="form-label">Email address</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="email" aria-describedby="emailHelp"  required="true"
+                                 value="#{vendedorBean.vendedor.correo}">
+                        <f:validator validatorId="correoValidador" disabled="#{not empty vendedorBean.vendedor.cedula}"/>
+                    </h:inputText>
+
+                    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                    <h:message for="email" styleClass="danger text-danger"/>
+
+                </div>
+            </div>
+
+            <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <div class="col-3">
+                    <br/>
+
+                    <h:outputLabel for="telefono1" class="form-label">Telefono 1</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="telefono1"  required="true"
+                                 value="#{vendedorBean.vendedor.tele1}"/>
+
+                </div>
+
+                <div class="col-3">
+                    <br/>
+                    <h:outputLabel for="telefono2" class="form-label">Telefono 2</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="telefono2"
+                                 value="#{vendedorBean.vendedor.tele2}"/>
+
+                </div>
+
+                <br/>
+                <br/>
+            </div>
+
+            <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <div class="col-6">
+
+                    <br/>
+                    <h:outputLabel for="fecha_nacimiento" class="form-label">Fecha de nacimiento</h:outputLabel>
+                    <h:inputText type="date" class="form-control" id="fecha_nacimiento"  required="true"
+                                 value="#{vendedorBean.vendedor.fecha_nacimiento}">
+
+                        <f:convertDateTime pattern="yyyy-MM-dd">
+                        </f:convertDateTime>
+
+                    </h:inputText>
+
+                </div>
+            </div>
+            <!--    <b:dateTimePicker value="" disabled="true" label="Disabled DateTimePicker:" />-->
+            <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <div class="col-3">
+                    <br/>
+
+                    <h:outputLabel for="fecha_modificacion" class="form-label">Fecha de modificacion</h:outputLabel>
+
+                    <h:inputText type="text" class="form-control" disabled="true"
+                                 id="fecha_modificacion" value="#{vendedorBean.fechaActual()}"/>
+                </div>
+
+                <br/>
+                <div class="col-3">
+                    <br/>
+
+                    <h:outputLabel for="fecha_creacion" class="form-label">Fecha de creacion</h:outputLabel>
+
+                    <h:inputText type="text" class="form-control" id="fecha_creacion" disabled="true" value="#{vendedorBean.fechaActualCreacion()}"/>
+                </div>
+
+
+            </div>
+
+            <div class="row justify-content-center">
+
+
+                    <div class="col-6">
+
+                        <br/>
+                        <div class="col-md-12"  >
+                            <h:message for="cedula" styleClass="danger text-danger" />
+                        </div>
+                        <br/>
+                        <h:commandButton action="#{vendedorBean.insertarVendedor()}" value="Enviar" rendered="#{empty vendedorBean.vendedor.cedula}"
+                                         class="btn btn-primary col-12">
+                        </h:commandButton>
+
+                        <h:commandButton action="#{vendedorBean.actualizarVendedor()}" value="Modificar" rendered="#{not empty vendedorBean.vendedor.cedula}"
+                                         class="btn btn-primary col-12">
+                        </h:commandButton>
+                    </div>
+
+
+            </div>
+
+
+        </h:form>
+
+        <h:form>
+
+        <div class="row justify-content-center">
+            <div class="col-6">
+                <br/>
+                <h:commandButton action="listaVendedor.xhtmls" value="Regresar"
+                                 class="btn btn-danger col-12"></h:commandButton>
+            </div>
+
+
+        </div>
+
+        </h:form>
+
+        </div>
+
+
+    </ui:define>
+</ui:composition>

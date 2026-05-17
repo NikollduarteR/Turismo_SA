@@ -1,0 +1,110 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="contenido">
+
+        <h:form>
+            <h:commandButton value="Regresar" action="#{CompraBean.Regresar()}" class="btn btn-primary btn-block mb-4" style="width: 100px;">
+            </h:commandButton>
+        </h:form>
+
+        <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+            <div class="col-11">
+
+                <h4>Listado de Detalle de Compra</h4>
+                <br/>
+                <div class="card">
+
+                    <br/>
+                    <br/>
+                    <h:form>
+
+                        <div class="table-responsive">
+                            <h:dataTable value="#{CompraBean.detalleCompras}" var="detalle" styleClass="table table-striped">
+
+
+                                <h:column>
+                                    <f:facet name="header">ID Compra</f:facet>
+                                    <h:outputText value="#{detalle.IDcompra}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">ID Detalle</f:facet>
+                                    <h:outputText value="#{detalle.id_detalle}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">ID Plan</f:facet>
+                                    <h:outputText value="#{detalle.plan.id_Planturistico}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Nombre Plan</f:facet>
+                                    <h:outputText value="#{detalle.plan.titulo}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Valor Plan</f:facet>
+                                    <h:outputText value="#{detalle.valor_plan}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Valor Alimentacion Plan</f:facet>
+                                    <h:outputText value="#{detalle.valor_alimentacion}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Total Detalle</f:facet>
+                                    <h:outputText value="#{detalle.total_detalle}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Cant Persona</f:facet>
+                                    <h:outputText value="#{detalle.cant_personas}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Fecha Inicio</f:facet>
+                                    <h:outputText value="#{detalle.fecha_inicioViaje}" />
+                                </h:column>
+
+                            </h:dataTable>
+                            <br/>
+                        </div>
+
+                    </h:form>
+                </div>
+            </div>
+
+        </div>
+
+        <h:form>
+            <div class="row ">
+                <div class="col-10">
+                </div>
+                <div class="col-2">
+                    <ul class="pagination">
+                        <li class="page-item">
+                            <h:commandLink value="Previo" styleClass="btn btn-success"
+                                           actionListener="#{CompraBean.previousPageDetalleCompra()}"
+                                           rendered="#{CompraBean.isPreviousPageRenderedDetalleCompra()}"/>
+                        </li>
+
+                        <!-- Agrega más enlaces de página según sea necesario -->
+                        <li class="page-item">
+                            <h:commandLink value="Siguiente" styleClass="btn btn-success"
+                                           actionListener="#{CompraBean.nextPageDetalleCompra}"
+                                           rendered="#{CompraBean.isNextPageRenderedDetalleCompra()}"/>
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,258 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"  xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+
+    <ui:define name="contenido">
+        <div class="container-fluid">
+
+            <h1 class="text-center"><strong>CREACION DE UN PAQUETE TURISTICO</strong></h1>
+            <br/>
+            <h:form id="miFormulario">
+
+                <div class="row justify-content-center">
+
+
+                    <div class="col-6">
+                        <h4><strong>Plan Turistico</strong></h4>
+
+                    </div>
+                </div>
+
+
+
+                <div class="row justify-content-center">
+
+                    <div class="col-3">
+                        <div class="form-floating mb-3">
+
+                            <h:inputText styleClass="form-control" id="tituloPlan" required="true"
+                                         value="#{planTuristicoBean.planTuristico.titulo}" maxlength="50" pt:placeholder=" "/>
+
+                            <h:outputLabel for="tituloPlan" class="form-label">Titulo</h:outputLabel>
+                        </div>
+                    </div>
+
+                    <div class="col-1">
+                        <div class="form-floating mb-3">
+
+                            <script src="./src/bootstrap-input-spinner.js"></script>
+                            <script>
+                                $("input[type='number']").inputSpinner()
+
+                            </script>
+                            <h:inputText styleClass="form-control" type="number" value="#{planTuristicoBean.planTuristico.cantidadDias}" min="0" max="1000" required="true"
+                                         id="cant_dias"
+                                         pt:placeholder=" " />
+                            <h:outputLabel for="cant_dias" class="form-label">Cantidad de dias</h:outputLabel>
+                        </div>
+                    </div>
+
+                    <div class="col-2">
+
+                        <div class="form-floating mb-3">
+
+                            <h:selectOneMenu class="form-select form-select-lg" id="Alimentacion" value="#{planTuristicoBean.planTuristico.alimentacion}" required="true"
+                                             title="seleccione un estado del plan">
+
+                                <f:selectItem itemValue="Si" itemLabel="Si"/>
+                                <f:selectItem itemValue="No" itemLabel="No"/>
+
+                            </h:selectOneMenu>
+                            <h:outputLabel for="Alimentacion" class="form-label">Alimentación Incluida</h:outputLabel>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-6 text-center">
+
+                        <div class="form-floating mb-3">
+
+                            <h:inputText styleClass="form-control" id="url" required="true"
+                                         value="#{planTuristicoBean.planTuristico.urlImagen}" maxlength="150" pt:placeholder=" "/>
+
+                            <h:outputLabel for="url" class="form-label">URL imagen</h:outputLabel>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-6">
+
+                        <div class="form-floating mb-3">
+                            <h:inputTextarea type="text" class="form-control" id="descripcion" required="true"  maxlength="100"
+                                             value="#{planTuristicoBean.planTuristico.descripcion}"  style="height: 100px" pt:placeholder=" "/>
+                            <!--  <f:validator validatorId="cedulaValidador"/>--> <!--  llama al bean edadvalidator -->
+                            <h:outputLabel for="descripcion" class="form-label">Descripcion</h:outputLabel>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <br/>
+                    <div class="row justify-content-center">
+
+                        <div class="col-6">
+                            <h4><strong>Punto de visita asociado</strong></h4>
+
+                            <p:selectManyMenu id="advanced" value="#{planTuristicoBean.puntoVisitaListSelect}" required="true"
+                                              var="puntoVisita" filter="true" filterMatchMode="contains" filterNormalize="true"
+                                              showCheckbox="true" styleClass="manymenu-advanced">
+                                <f:selectItems value="#{planTuristicoBean.puntoVisitaList}" var="punto" itemLabel="#{punto.nombre_actividad}"
+                                               itemValue="#{punto}"/>
+                                <p:column>
+                                    <h:outputText value="#{puntoVisita.nombre_actividad}"/>
+                                </p:column>
+                            </p:selectManyMenu>
+
+
+                            <br/>
+                            <br/>
+                            <br/>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="container-fluid">
+
+
+                    <div class="row">
+
+                        <div class="col-3">
+                        </div>
+
+                        <div class="col-3">
+                            <h:commandButton value="Agregar Tarifa" action="#{planTuristicoBean.NewTemporada()}" class="btn btn-success col-6" disabled="#{planTuristicoBean.Disable()}"> </h:commandButton>
+                        </div>
+
+                    </div>
+
+
+                    <ui:repeat value="#{planTuristicoBean.tarifaList}" var="tarifa" varStatus="estado">
+
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="row text-center justify-content-center">
+                            <div class="col-6">
+
+                                <div class="form-floating mb-3">
+
+                                    <h:selectOneMenu class="form-select form-select-lg mb-3" id="temporada" required="true"
+                                                     value="#{tarifa.id_temporada}" disabled="#{planTuristicoBean.booleanList[estado.index]}">
+                                        <f:selectItem itemLabel="Seleccione una tarifa" />
+                                        <f:selectItem itemValue="Baja" itemLabel="Baja" />
+                                        <f:selectItem itemValue="Media" itemLabel="Media"/>
+                                        <f:selectItem itemValue="Alta" itemLabel="Alta"/>
+                                    </h:selectOneMenu>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row text-center justify-content-center">
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+
+                                    <h:inputText type="text" class="form-control" id="costos" required="true"
+                                                 disabled="false"
+                                                 value="#{tarifa.costo}" maxlength="50">
+                                    </h:inputText>
+                                    <h:outputLabel for="costos" class="form-label">Costos</h:outputLabel>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row text-center justify-content-center">
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+
+
+                                    <h:inputText type="date" class="form-control" id="fechInicio" required="true"
+                                                 value="#{tarifa.fecha_inicio}">
+
+                                        <f:convertDateTime pattern="yyyy-MM-dd">
+                                        </f:convertDateTime>
+
+                                    </h:inputText>
+
+                                    <h:outputLabel for="fechInicio"
+                                                   class="form-label">Fecha de inicio de la tarifa</h:outputLabel>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row text-center justify-content-center">
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+
+
+                                    <h:inputText type="date" class="form-control" id="fechFin" required="true"
+                                                 value="#{tarifa.fecha_fin}">
+
+                                        <f:convertDateTime pattern="yyyy-MM-dd">
+                                        </f:convertDateTime>
+
+                                    </h:inputText>
+
+                                    <h:outputLabel for="fechFin"
+                                                   class="form-label">Fecha de Fin de la tarifa</h:outputLabel>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </ui:repeat>
+
+
+                </div>
+
+                <br/>
+                <br/>
+                <br/>
+                <div class="row text-center justify-content-center" >
+
+                    <ui:fragment rendered="#{planTuristicoBean.alerta}">
+
+                        <div class="alert alert-danger col-6" role="alert">
+                            <h:messages id="mesage" globalOnly="true" layout="table"/>
+                        </div>
+
+                    </ui:fragment>
+                </div>
+
+                <br></br>
+                <div class="row text-center justify-content-center" >
+
+                    <h:commandButton  value="Enviar" action="#{planTuristicoBean.SavePLanTuristico()}" class="btn btn-primary col-6" form="miFormulario" rendered="#{!planTuristicoBean.DisableCampo()}"></h:commandButton>
+
+                    <h:commandButton action="#{planTuristicoBean.actualizarPlanTuristico()}" value="Modificar" rendered="#{planTuristicoBean.DisableCampo()}"
+                                     class="btn btn-primary col-6"></h:commandButton>
+                </div>
+
+            </h:form>
+            <br/>
+            <h:form>
+                <div class="row justify-content-center">
+                    <br/>
+                    <h:commandButton action="#{planTuristicoBean.RegresarAlaListadePlanes()}" value="Regresar" class="btn btn-danger col-6" ></h:commandButton>
+
+
+                </div>
+            </h:form>
+
+            <br></br>
+            <br></br>
+            <br></br>
+
+
+
+        </div>
+    </ui:define>
+</ui:composition>

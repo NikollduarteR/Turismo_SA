@@ -1,0 +1,438 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui" xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="contenido">
+
+      <!--  <h:form>
+
+            <h:outputLabel  class="form-label">Meses</h:outputLabel>
+
+            <h:selectOneMenu class="form-select" aria-label="Default select example" id="departamento" value="#{reportesBean.mes}">
+                <f:selectItem itemLabel="Seleccione un mes" itemValue="0" />
+                <f:selectItem  itemLabel="Enero" itemValue="1" />
+                <f:selectItem  itemLabel="Febrero" itemValue="2" />
+                <f:selectItem  itemLabel="Marzo" itemValue="3" />
+                <f:selectItem  itemLabel="Abrl" itemValue="4" />
+                <f:selectItem  itemLabel="Mayo" itemValue="5" />
+                <f:selectItem  itemLabel="Junio" itemValue="6" />
+                <f:selectItem  itemLabel="Julio" itemValue="7" />
+                <f:selectItem  itemLabel="Agosto" itemValue="8" />
+                <f:selectItem  itemLabel="Septiembre" itemValue="9" />
+                <f:selectItem  itemLabel="Octubre" itemValue="10" />
+                <f:selectItem  itemLabel="Noviembre" itemValue="11" />
+                <f:selectItem  itemLabel="Diciembre" itemValue="12" />
+
+                &lt;!&ndash;
+                        <f:ajax listener="#{reportesBean.CargarListado()}" render="grafico"/>
+                &ndash;&gt;
+
+            </h:selectOneMenu>
+
+            <p:commandButton value="Cargar" action="#{reportesBean.CargarListado()}"  >
+
+                <f:ajax listener="#{reportesBean.CargarListado()}" render="grafico"/>
+
+            </p:commandButton>
+
+
+
+<div id="hola" >
+    <div class="grid">
+        <div class="col-4 lg:col-2 xl:col-1">
+            <div class="card">
+
+                <p:pieChart id="grafico" model="#{reportesBean.pieModel}" style="width: 100%; height: 500px;">
+                    <f:ajax listener="#{reportesBean.CargarListado()}" render="grafico"/>
+                </p:pieChart>
+            </div>
+        </div>
+    </div>
+
+
+
+    <br/>
+    <br/>
+    <br/>
+
+
+</div>
+        </h:form>
+-->
+<!--
+        Reporte1
+-->
+
+        <div class="row">
+
+        <div class="col-6">
+
+        <h:form>
+            <div class="row"><!-- justify es para centrar horizontalmente en el contenedor-->
+                <br/>
+
+                <h:outputLabel  class="form-label"></h:outputLabel>
+                <br/>
+
+                <div class="col-8">
+
+                    <h:selectOneMenu class="form-select" aria-label="Default select example" id="meses1" value="#{Reporte1Bean.valorMes}">
+
+                        <f:selectItem itemLabel="Seleccione un mes" itemValue="0" />
+                        <f:selectItem  itemLabel="Enero" itemValue="1" />
+                        <f:selectItem  itemLabel="Febrero" itemValue="2" />
+                        <f:selectItem  itemLabel="Marzo" itemValue="3" />
+                        <f:selectItem  itemLabel="Abrl" itemValue="4" />
+                        <f:selectItem  itemLabel="Mayo" itemValue="5" />
+                        <f:selectItem  itemLabel="Junio" itemValue="6" />
+                        <f:selectItem  itemLabel="Julio" itemValue="7" />
+                        <f:selectItem  itemLabel="Agosto" itemValue="8" />
+                        <f:selectItem  itemLabel="Septiembre" itemValue="9" />
+                        <f:selectItem  itemLabel="Octubre" itemValue="10" />
+                        <f:selectItem  itemLabel="Noviembre" itemValue="11" />
+                        <f:selectItem  itemLabel="Diciembre" itemValue="12" />
+
+                        <!--
+                                        <f:ajax listener="#{Reporte2Bean.RecargarReporte()}"/>
+                        -->
+
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="col-4">
+
+                    <h:commandButton value="Cargar" action="#{Reporte1Bean.RecargarReporteCompras()}"  class="btn btn-primary">
+                    </h:commandButton>
+
+                </div>
+                <br/>
+                <br/>
+                <h5>
+                    <h:outputText class="card-text" value="Puntos turisticos más incluidos en las compras:"></h:outputText>
+                </h5>
+                <br/>
+
+
+            </div>
+
+            <br/>
+            <ui:fragment rendered="#{not empty Reporte1Bean.reportesListCompras}">
+
+                <div class="row"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                    <div class="col-8">
+
+                        <div class="card">
+
+                            <br/>
+                            <div class="table-responsive">
+                                <h:dataTable id="venticas1" value="#{Reporte1Bean.reportesListCompras}" var="Compras" styleClass="table table-striped">
+
+                                    <h:column>
+                                        <f:facet name="header">Top</f:facet>
+                                        <h:outputText value="#{Compras.top}" />
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">Nombre de la Actividad</f:facet>
+                                        <h:outputText value="#{Compras.nombreActividad}" />
+                                    </h:column>
+
+                                    <h:column>
+                                        <f:facet name="header">Numero de Compras</f:facet>
+                                        <h:outputText value="#{Compras.numeroDeCompras}" />
+                                    </h:column>
+                                </h:dataTable>
+                                <br/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </ui:fragment>
+
+            <!-- Mensaje y acciones si la lista está vacía -->
+            <ui:fragment rendered="#{empty Reporte1Bean.reportesListCompras}">
+                <br/>
+                <h:panelGroup>
+
+                    <h:outputText value="No se encontraron planes vendidos en el mes seleccionado."/>
+                    <!-- Más componentes o acciones aquí -->
+                </h:panelGroup>
+            </ui:fragment>
+        </h:form>
+        </div>
+
+      <!--  reporte 2-->
+        <div class="col-6">
+
+        <h:form>
+
+            <div class="row"><!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <h:outputLabel  class="form-label"></h:outputLabel>
+                <br/>
+
+                <div class="col-8">
+
+                    <h:selectOneMenu class="form-select" aria-label="Default select example" id="meses2" value="#{Reporte2Bean.valorMes}">
+
+                        <f:selectItem itemLabel="Seleccione un mes" itemValue="0" />
+                        <f:selectItem  itemLabel="Enero" itemValue="1" />
+                        <f:selectItem  itemLabel="Febrero" itemValue="2" />
+                        <f:selectItem  itemLabel="Marzo" itemValue="3" />
+                        <f:selectItem  itemLabel="Abrl" itemValue="4" />
+                        <f:selectItem  itemLabel="Mayo" itemValue="5" />
+                        <f:selectItem  itemLabel="Junio" itemValue="6" />
+                        <f:selectItem  itemLabel="Julio" itemValue="7" />
+                        <f:selectItem  itemLabel="Agosto" itemValue="8" />
+                        <f:selectItem  itemLabel="Septiembre" itemValue="9" />
+                        <f:selectItem  itemLabel="Octubre" itemValue="10" />
+                        <f:selectItem  itemLabel="Noviembre" itemValue="11" />
+                        <f:selectItem  itemLabel="Diciembre" itemValue="12" />
+
+                        <!--
+                                        <f:ajax listener="#{Reporte2Bean.RecargarReporte()}"/>
+                        -->
+
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="col-4">
+
+                    <h:commandButton value="Cargar" action="#{Reporte2Bean.RecargarReporte()}"  class="btn btn-primary">
+                    </h:commandButton>
+
+                </div>
+                <br/>
+                <br/>
+                <h5>
+                    <h:outputText class="card-text" value="Planes Turisticos mas vendidos:"></h:outputText>
+                </h5>
+                <br/>
+
+
+            </div>
+
+            <br/>
+
+            <ui:fragment rendered="#{not empty Reporte2Bean.reportes2List}">
+
+                <div class="row"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                    <div class="col-8">
+
+                        <div class="card">
+
+                            <br/>
+                            <br/>
+
+                            <div class="table-responsive">
+                                <h:dataTable id="venticas2" value="#{Reporte2Bean.reportes2List}" var="Ventas" styleClass="table table-striped">
+
+                                    <h:column>
+                                        <f:facet name="header">Top</f:facet>
+                                        <h:outputText value="#{Ventas.top}" />
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">Nombre del plan</f:facet>
+                                        <h:outputText value="#{Ventas.nombrePlan}" />
+                                    </h:column>
+
+                                    <h:column>
+                                        <f:facet name="header">Ventas</f:facet>
+                                        <h:outputText value="#{Ventas.ventas}" />
+                                    </h:column>
+                                </h:dataTable>
+                                <br/>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </ui:fragment>
+
+            <!-- Mensaje y acciones si la lista está vacía -->
+            <ui:fragment rendered="#{empty Reporte2Bean.reportes2List}">
+                <br/>
+                <h:panelGroup>
+
+                    <h:outputText value="No se encontraron planes vendidos en el mes seleccionado."/>
+                    <!-- Más componentes o acciones aquí -->
+                </h:panelGroup>
+            </ui:fragment>
+        </h:form>
+        </div>
+        </div>
+
+        <br/>
+        <br/>
+        <br/>
+
+        <!--
+                Reporte 3-->
+
+        <div class="row">
+
+        <div class="col-6">
+        <h:form>
+
+            <div class="row"><!-- justify es para centrar horizontalmente en el contenedor-->
+
+                        <div class="col-8">
+                            <h:inputText value="#{Reporte3Bean.cedula}" class="form-control col-12" type="search" placeholder="Search" aria-label="Search"/>
+                        </div>
+                        <div class="col-4">
+                            <h:commandButton value="Cargar" action="#{Reporte3Bean.RecargarReporteDeVentasxVendedor()}"  class="btn btn-primary">
+                            </h:commandButton>
+                        </div>
+                <br/>
+                <br/>
+                <h5>
+                    <h:outputText class="card-text" value="Numero de ventas que hizo un vendedor:"></h:outputText>
+                </h5>
+                <br/>
+
+                </div>
+
+
+
+            <br/>
+            <ui:fragment rendered="#{not empty Reporte3Bean.reportesListVentasxVendedor}">
+
+                <div class="row"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                    <div class="col-8">
+
+                        <div class="card">
+
+                            <br/>
+                            <br/>
+                            <div class="table-responsive">
+                                <h:dataTable value="#{Reporte3Bean.reportesListVentasxVendedor}" var="vendedorVentas" styleClass="table table-striped">
+
+                                    <h:column>
+                                        <f:facet name="header">Cedula Vendedor</f:facet>
+                                        <h:outputText value="#{vendedorVentas.cedulaVendedor}" />
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">Nombre del vendedor</f:facet>
+                                        <h:outputText value="#{vendedorVentas.nombreVendedor}" />
+                                    </h:column>
+
+                                    <h:column>
+                                        <f:facet name="header">Ventas</f:facet>
+                                        <h:outputText value="#{vendedorVentas.ventasVendedor}" />
+                                    </h:column>
+
+                                </h:dataTable>
+                                <br/>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </ui:fragment>
+
+            <!-- Mensaje y acciones si la lista está vacía -->
+            <ui:fragment rendered="#{empty Reporte3Bean.reportesListVentasxVendedor}">
+                <br/>
+                <h:panelGroup>
+
+                    <h:outputText value="No se encontraron Ventas del vendedor."/>
+                    <!-- Más componentes o acciones aquí -->
+                </h:panelGroup>
+            </ui:fragment>
+
+        </h:form>
+
+        </div>
+<!--
+            Reporte 4
+-->
+        <div class="col-6">
+
+            <h:form>
+
+            <div class="row"><!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <div class="col-8">
+                    <h:inputText value="#{Reporte4Bean.IDPlan}" class="form-control col-12" type="search" placeholder="ID Plan" aria-label="Search"/>
+                </div>
+                <div class="col-4">
+                    <h:commandButton value="Cargar" action="#{Reporte4Bean.RecargarReporte()}"  class="btn btn-primary">
+                    </h:commandButton>
+                </div>
+                <br/>
+                <br/>
+                <h5>
+                    <h:outputText class="card-text" value="Número de actividades asociadas a un plan:"></h:outputText>
+                </h5>
+                <br/>
+
+            </div>
+
+
+
+            <br/>
+
+            <div class="row"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+                <ui:fragment rendered="#{not empty Reporte4Bean.reportesListdePuntosAsociados}">
+
+                <div class="col-8">
+                    <div class="card">
+
+                        <br/>
+                        <br/>
+                        <div class="table-responsive">
+                            <h:dataTable value="#{Reporte4Bean.reportesListdePuntosAsociados}" var="puntosAsociados" styleClass="table table-striped">
+
+                                <h:column>
+                                    <f:facet name="header">ID Plan</f:facet>
+                                    <h:outputText value="#{puntosAsociados.idPlan}" />
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">Nombre del Plan</f:facet>
+                                    <h:outputText value="#{puntosAsociados.planNombre}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Puntos Asociados</f:facet>
+                                    <h:outputText value="#{puntosAsociados.asociados}" />
+                                </h:column>
+
+                            </h:dataTable>
+                            <br/>
+                        </div>
+
+                    </div>
+                </div>
+                </ui:fragment>
+
+            <!-- Mensaje y acciones si la lista está vacía -->
+            <ui:fragment rendered="#{empty Reporte4Bean.reportesListdePuntosAsociados}">
+                <br/>
+                <h:panelGroup>
+
+                    <h:outputText value="No se encontraron puntos asociados a los planes."/>
+
+                </h:panelGroup>
+            </ui:fragment>
+
+            </div>
+            </h:form>
+        </div>
+
+
+        </div>
+
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,143 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="contenido">
+
+
+
+        <br/>
+
+
+        <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+            <div class="col-11">
+
+                <h4 class="text-center">Listado de Compras</h4>
+                <br></br>
+                <br></br>
+
+                <div class="row justify-content-end">
+
+                    <div class="col align-self-start">
+                      <h:form>
+                     <h:commandButton value="Actualizar " action="#{CompraBean.SeleccionarTodaLaLista()}" class="btn btn-primary" style="width: 100px;">
+                        </h:commandButton>
+                     </h:form>
+                     </div>
+
+                    <h:form class="d-flex" role="search">
+                        <div class="col-3">
+                        </div>
+                        <div class="col-7 ">
+                            <h:inputText value="#{CompraBean.cedulaaBuscar}" class="form-control col-12" type="search" placeholder="Search" aria-label="Search"/>
+                        </div>
+                        <div class="col-2 ">
+                            <h:commandButton value="Search" action="#{CompraBean.BuscarCompraDelCliente()}" class="btn btn-outline-success col-12" type="submit"></h:commandButton >
+                        </div>
+                    </h:form>
+                </div>
+                <br/>
+                <br/>
+
+                <div class="card">
+
+                    <br/>
+                    <br/>
+                    <h:form>
+
+                        <div class="table-responsive">
+                            <h:dataTable value="#{CompraBean.compraList}" var="Compraa" styleClass="table table-striped">
+
+
+                                <h:column>
+                                    <f:facet name="header">ID Compra</f:facet>
+                                    <h:outputText value="#{Compraa.id_compra}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">ID Cliente</f:facet>
+                                    <h:outputText value="#{Compraa.cliente.cedula}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Nombre del Cliente</f:facet>
+                                    <h:outputText value="#{Compraa.cliente.nombre}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">ID Vendedor</f:facet>
+                                    <h:outputText value="#{Compraa.vendedor.cedula}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Nombre del Vendedor</f:facet>
+                                    <h:outputText value="#{Compraa.vendedor.nombre}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Fecha Creacion</f:facet>
+                                    <h:outputText value="#{Compraa.fecha_creacion}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Costo Total Planes</f:facet>
+                                    <h:outputText value="#{Compraa.costo_planes}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Total otros Cargos</f:facet>
+                                    <h:outputText value="#{Compraa.total_cargos}" />
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Total</f:facet>
+                                    <h:outputText value="#{Compraa.total}" />
+                                </h:column>
+
+                                <!--Boton de modificacion del plan-->
+                                <h:column headerText="Ver Detalle">
+                                    <f:facet name="header">Ver Detalle</f:facet>
+                                    <h:commandLink class="btn btn-success" style="padding: 5px 10px 5px 10px;" action="#{CompraBean.ObtenerIDcompraParaVerDetalle(Compraa.id_compra)}" >
+                                        <i class="bi bi-book-half"></i>
+                                    </h:commandLink>
+                                </h:column>
+
+                            </h:dataTable>
+                            <br/>
+                        </div>
+
+                    </h:form>
+                </div>
+            </div>
+
+        </div>
+
+        <h:form>
+            <div class="row ">
+                <div class="col-10">
+                </div>
+                <div class="col-2">
+                    <ul class="pagination">
+                        <li class="page-item">
+                            <h:commandLink value="Previo" styleClass="btn btn-success"
+                                           actionListener="#{CompraBean.previousPage}"
+                                           rendered="#{CompraBean.isPreviousPageRendered()}"/>
+                        </li>
+
+                        <!-- Agrega más enlaces de página según sea necesario -->
+                        <li class="page-item">
+                            <h:commandLink value="Siguiente" styleClass="btn btn-success"
+                                           actionListener="#{CompraBean.nextPage}"
+                                           rendered="#{CompraBean.isNextPageRendered()}"/>
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+</ui:composition>

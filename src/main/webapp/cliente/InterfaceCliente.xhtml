@@ -1,0 +1,147 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core">
+
+   <ui:define name="contenido">
+
+
+      <h:form>
+         <h:commandLink  action="#{clienteBean.IraCrearCliente()}" class="btn btn-primary btn-block mb-4" style="width: 100px;">
+            Nuevo
+         </h:commandLink>
+      </h:form>
+
+      <div class="row justify-content-center"> <!-- justify es para centrar horizontalmente en el contenedor-->
+
+         <div class="col-12">
+
+            <div class="card">
+
+               <br/>
+               <br/>
+               <h:form>
+
+
+                  <div class="table-responsive">
+                     <h:dataTable value="#{clienteBean.clienteList}" var="user" styleClass="table table-striped">
+
+                        <h:column>
+                           <f:facet name="header">Cedula cliente</f:facet>
+                           <h:outputText value="#{user.cedula}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Nombre</f:facet>
+                           <h:outputText value="#{user.nombre}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Correo electronico</f:facet>
+                           <h:outputText value="#{user.correo}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Telefono 1</f:facet>
+                           <h:outputText value="#{user.telefono1}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Telefono 2</f:facet>
+                           <h:outputText value="#{user.telefono2}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Nombre persona de contacto</f:facet>
+                           <h:outputText value="#{user.nombrePersonContact}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Telefono persona de contacto</f:facet>
+                           <h:outputText value="#{user.telPersonContact}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Quien creó</f:facet>
+                           <h:outputText value="#{user.quienCreo}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Cedula Vendedor</f:facet>
+                           <h:outputText value="#{user.vendedor.cedula}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Fecha de nacimiento</f:facet>
+                           <h:outputText value="#{user.fechNacimiento}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Fecha de modificacion</f:facet>
+                           <h:outputText value="#{user.fechModificacion}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Fecha de creacion</f:facet>
+                           <h:outputText value="#{user.fechCreacion}" />
+                        </h:column>
+
+                        <h:column>
+                           <f:facet name="header">Estado</f:facet>
+                           <h:outputText value="#{user.estado}" />
+                        </h:column>
+
+                        <!--Boton de modificacion del cliente-->
+                        <h:column headerText="Modificar">
+                           <f:facet name="header">Modificar</f:facet>
+                           <h:commandLink action="#{clienteBean.obtenerClienteModificar(user.cedula)}" class="btn btn-primary" style="padding: 5px 10px 5px 10px;" >
+                              <i class="fas fa-pencil-alt me-2" style="margin-right: 0px !important;" ></i>     <!--revisar el metodo modificar-->
+                           </h:commandLink>
+                        </h:column>
+
+                        <h:column headerText="Estado" id="Cestado">
+                           <f:facet name="header">Act/Des</f:facet>
+                           <h:commandLink action="#{clienteBean.CambiarEstadodelCliente(user.cedula,user.estado)}" class="btn" style="padding: 5px 10px 5px 10px; background-color: #{clienteBean.CambiodeColorPorEstado(user.estado)};  color: white;">
+                              <i class="bi bi-power"></i>
+                           </h:commandLink>
+                        </h:column>
+
+                     </h:dataTable>
+                     <br/>
+                  </div>
+
+               </h:form>
+            </div>
+         </div>
+
+      </div>
+
+      <h:form>
+         <div class="row ">
+            <div class="col-10">
+            </div>
+            <div class="col-2">
+               <ul class="pagination">
+                  <li class="page-item">
+                     <h:commandLink value="Previo" styleClass="btn btn-secondary"
+                                    actionListener="#{clienteBean.previousPage}"
+                                    rendered="#{clienteBean.isPreviousPageRendered()}"/>
+                  </li>
+
+                  <!-- Agrega más enlaces de página según sea necesario -->
+                  <li class="page-item">
+                     <h:commandLink value="Siguiente" styleClass="btn btn-success"
+                                    actionListener="#{clienteBean.nextPage}"
+                                    rendered="#{clienteBean.isNextPageRendered()}"/>
+
+                  </li>
+               </ul>
+            </div>
+         </div>
+      </h:form>
+
+
+
+   </ui:define>
+</ui:composition>

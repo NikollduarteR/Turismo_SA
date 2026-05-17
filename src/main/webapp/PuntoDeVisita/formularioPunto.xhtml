@@ -1,0 +1,126 @@
+<ui:composition template="/turismo/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="contenido">
+
+        <br/>
+        <br/>
+
+
+        <div class="container-fluid" >
+
+        <div class="row justify-content-center">
+
+        <div class="col-10" >
+
+        <h1 class="text-center"><strong>Registro Punto de Visita </strong></h1>
+            <br/>
+
+
+            <h:form>
+                <div class="row g-3">
+                <div class="row">
+                    <div class="col-sm-2" >
+                        <h:outputLabel for="id" class="form-label"  rendered="#{not empty puntovisitaBean.punto.nombre_actividad}" >Id Actividad</h:outputLabel>
+                        <h:inputText type="text" class="form-control" id="id" required="true"
+                                     value="#{puntovisitaBean.punto.id_actividad}"  disabled="true" rendered="#{not empty puntovisitaBean.punto.nombre_actividad}" />
+                        <!--                    <f:validator validatorId="cedulaValidadorCliente"/>-->
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+                    <h:outputLabel for="cedula" class="form-label">Nombre Actividad</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="cedula" required="true"
+                                 value="#{puntovisitaBean.punto.nombre_actividad}"  />
+                    <!--                    <f:validator validatorId="cedulaValidadorCliente"/>-->
+                </div>
+
+                <div class="col-12">
+                    <h:outputLabel for="name" class="form-label">descripcion</h:outputLabel>
+                    <h:inputTextarea type="text" class="form-control" id="name"
+                                     value="#{puntovisitaBean.punto.descripcion}"/>
+
+                </div>
+
+                <div class="col-md-6">
+                    <h:outputLabel  class="form-label">Departamento</h:outputLabel>
+
+                    <h:selectOneMenu class="w-100 form-select" aria-label="Default select example" id="departamento" value="#{puntovisitaBean.idDepartamentoSeleccionado}" disabled="false" >
+                        <f:selectItem itemLabel="Seleccione departamento" itemValue="0" />
+                        <f:selectItems value="#{puntovisitaBean.listaDepartamentos}" var="depto" itemLabel="#{depto.nombre}" itemValue="#{depto.id_departamento}" />
+                        <f:ajax listener="#{puntovisitaBean.cargarCiudades()}" render="ciudad"/>
+                    </h:selectOneMenu>
+
+                </div>
+
+
+<!--
+                    <f:event listener="#{bean.limpiar}" type="preRenderView" />
+-->
+
+
+                    <div class="col-md-6">
+                    <h:outputLabel  class="form-label">Ciudad</h:outputLabel>
+
+                    <h:selectOneMenu id="ciudad" class="w-100 form-select" aria-label="Default select example" value="#{puntovisitaBean.idCiudadSeleccionada}" >
+                        <f:selectItem itemLabel="Seleccione ciudad" itemValue="0" />
+                        <f:selectItems var="ciudad" value="#{puntovisitaBean.listaCiudades}" itemLabel="#{ciudad.nombre}" itemValue="#{ciudad.id_ciudad}" />
+
+                    </h:selectOneMenu>
+
+                </div>
+
+                <div class="col-md-6">
+                    <h:outputLabel for="fecha_modificacion" class="form-label">Fecha de modificacion</h:outputLabel>
+                    <h:inputText type="text" class="form-control" disabled="true" value="#{puntovisitaBean.fechaActual()}"
+                                 id="fecha_modificacion" />
+                </div>
+
+                <div class="col-md-6">
+                    <h:outputLabel for="fecha_creacion" class="form-label">Fecha de creacion</h:outputLabel>
+                    <h:inputText type="text" class="form-control" id="fecha_creacion" disabled="true" value="#{puntovisitaBean.fechaActualCreacion()}"
+                    />
+                </div>
+                </div>
+
+                <br/>
+                <br/>
+
+
+                <div class="row justify-content-center">
+
+                <ui:fragment rendered="#{not empty puntovisitaBean.punto.nombre_actividad}">
+                    <h:commandButton  value="Modificar" action="#{puntovisitaBean.ModificarPuntoDeVisita()}"
+                                      class="btn btn-primary col-6">
+                    </h:commandButton>
+                </ui:fragment>
+
+                <ui:fragment rendered="#{empty puntovisitaBean.punto.nombre_actividad}">
+                    <h:commandButton  action="#{puntovisitaBean.insertarPunto()}" value="Enviar"
+                                      class="btn btn-primary col-6">
+                    </h:commandButton>
+                </ui:fragment>
+                </div>
+            </h:form>
+            <h:form>
+                <br/>
+            <div class="row justify-content-center">
+                    <h:commandButton  action="#{puntovisitaBean.Regresar()}" value="Regresar"
+                                      class="btn btn-danger col-6">
+                    </h:commandButton>
+            </div>
+            </h:form>
+
+
+
+
+        </div>
+        </div>
+        </div>
+
+    </ui:define>
+</ui:composition>
